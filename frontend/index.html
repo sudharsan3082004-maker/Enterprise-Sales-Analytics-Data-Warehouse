@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Sales Analytics Data Warehouse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand-logo">
+                <div class="brand-icon">D</div>
+                <div class="brand-name">
+                    <h1>Enterprise Sales</h1>
+                    <p>SQL Data Warehouse</p>
+                </div>
+            </div>
+
+            <nav class="menu-links">
+                <a class="menu-item active" data-view="trends">
+                    <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z"/></svg>
+                    Sales Trends
+                </a>
+                <a class="menu-item" data-view="products">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-6h2v6zm0-8h-2V7h2v4z"/></svg>
+                    Products Analytics
+                </a>
+                <a class="menu-item" data-view="salespeople">
+                    <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    Sales Team Rank
+                </a>
+                <a class="menu-item" data-view="loyalty">
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    Customer Cohorts
+                </a>
+                <a class="menu-item" data-view="console">
+                    <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+                    SQL Query Sandbox
+                </a>
+                <a class="menu-item" data-view="db-browser">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2zm0 8H7v-2h10v2z"/></svg>
+                    SQLite DB Inspector
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Status: Production Warehouse</p>
+                <p style="margin-top:0.25rem;">SQLite 3.x Engine</p>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Header Bar -->
+            <div class="workspace-header">
+                <div class="header-title">
+                    <h2 id="current-view-title">Sales Trends</h2>
+                    <p id="current-view-subtitle">Data Warehouse Transaction Analytics Overview</p>
+                </div>
+                <div class="db-badge">
+                    <div class="badge-dot"></div>
+                    <span>sales_warehouse.db</span>
+                </div>
+            </div>
+
+            <!-- VIEW 1: Sales Trends Pane -->
+            <section id="trends-view" class="view-pane active">
+                <!-- KPI Summary cards -->
+                <div class="kpis-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-info">
+                            <span class="kpi-label">Total Revenue</span>
+                            <span class="kpi-value" id="kpi-sales">$0.00</span>
+                        </div>
+                        <div class="kpi-trend up">
+                            <span>▲ MoM Seasonality Positive</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-info">
+                            <span class="kpi-label">Gross Profit</span>
+                            <span class="kpi-value" id="kpi-profit">$0.00</span>
+                        </div>
+                        <div class="kpi-trend up">
+                            <span>▲ High Margin Verticals</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-info">
+                            <span class="kpi-label">Profit Margin</span>
+                            <span class="kpi-value" id="kpi-margin">0.0%</span>
+                        </div>
+                        <div class="kpi-trend neutral">
+                            <span>● Normalized 3NF Schema</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-info">
+                            <span class="kpi-label">Avg Order Value (AOV)</span>
+                            <span class="kpi-value" id="kpi-aov">$0.00</span>
+                        </div>
+                        <div class="kpi-trend neutral">
+                            <span>● 2.5k Transactions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly sales charts & tables split -->
+                <div class="chart-container-split">
+                    <!-- Line Chart -->
+                    <div class="panel chart-card">
+                        <h4>Monthly Revenue & Profit Timeline (2025)</h4>
+                        <div class="canvas-wrapper">
+                            <canvas id="salesTrendCanvas" width="600" height="300"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- SQL Query Explain panel -->
+                    <div class="panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="panel-header" style="margin-bottom: 0.5rem; padding-bottom: 0.5rem;">
+                            <h3>Underlying SQL Query</h3>
+                        </div>
+                        <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.4;">
+                            This trend report aggregates transaction facts dynamically, joining calendar date dimensions:
+                        </p>
+                        <div class="code-preview-block" id="query-preview-trends">
+                            <!-- Pre-filled SQL -->
+                        </div>
+                        <button class="btn-download" style="margin-top: 1rem; align-self: flex-start;" onclick="viewExplainPlan('monthly_trends')">
+                            Explain Query Plan (Optimization)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Detailed tabular data -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Month-over-Month Growth Ledger</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="analytics-table" id="trends-table">
+                            <thead>
+                                <tr>
+                                    <th>Year</th>
+                                    <th>Month</th>
+                                    <th>Monthly Sales</th>
+                                    <th>Monthly Profit</th>
+                                    <th>Units Sold</th>
+                                    <th>Previous Month Sales</th>
+                                    <th>MoM Growth</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trends-tbody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: Product Performance Pane -->
+            <section id="products-view" class="view-pane">
+                <div class="chart-container-split">
+                    <!-- Bar Chart -->
+                    <div class="panel chart-card">
+                        <h4>Sales Volume by Product Category</h4>
+                        <div class="canvas-wrapper">
+                            <canvas id="productCategoryCanvas" width="600" height="300"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- SQL Explain -->
+                    <div class="panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="panel-header" style="margin-bottom: 0.5rem; padding-bottom: 0.5rem;">
+                            <h3>Product Category SQL</h3>
+                        </div>
+                        <div class="code-preview-block" id="query-preview-products">
+                            <!-- Pre-filled SQL -->
+                        </div>
+                        <button class="btn-download" style="margin-top: 1rem; align-self: flex-start;" onclick="viewExplainPlan('product_performance')">
+                            Explain Query Plan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Products Table -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Sales & Profit Margins by Category Sub-divisions</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="analytics-table" id="products-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Sub-Category</th>
+                                    <th>Total Transactions</th>
+                                    <th>Units Sold</th>
+                                    <th>Total Revenue</th>
+                                    <th>Gross Profit</th>
+                                    <th>Profit Margin</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-tbody">
+                                <!-- Dynamically populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: Salesperson Performance Pane -->
+            <section id="salespeople-view" class="view-pane">
+                <!-- Salesperson table -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Sales Representative Rankings (Window RANK Analysis)</h3>
+                    </div>
+                    <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom: 1rem; line-height:1.4;">
+                        Uses partition ranking window functions: <code>RANK() OVER (PARTITION BY region ORDER BY SUM(total_amount) DESC)</code> to rank representatives internally within their assigned regions.
+                    </p>
+                    <div class="table-wrapper">
+                        <table class="analytics-table" id="salesperson-table">
+                            <thead>
+                                <tr>
+                                    <th>Regional Rank</th>
+                                    <th>Salesperson Name</th>
+                                    <th>Territory Region</th>
+                                    <th>Accumulated Sales</th>
+                                    <th>Annual Sales Target</th>
+                                    <th>Achievement Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="salesperson-tbody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="code-preview-block" id="query-preview-salespeople" style="margin-top: 1.5rem;">
+                        <!-- Pre-filled SQL -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: Customer Cohorts & Loyalty Pane -->
+            <section id="loyalty-view" class="view-pane">
+                <div class="chart-container-split" style="grid-template-columns: 1fr 1fr;">
+                    <!-- Segments stats -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Corporate vs Consumer Segmentation Profile</h3>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="analytics-table" id="segments-table">
+                                <thead>
+                                    <tr>
+                                        <th>Customer Segment</th>
+                                        <th>Unique Customers</th>
+                                        <th>Total Orders</th>
+                                        <th>Total Revenue</th>
+                                        <th>AOV</th>
+                                        <th>Total Profit</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="segments-tbody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- SQL Explain -->
+                    <div class="panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="panel-header" style="margin-bottom: 0.5rem; padding-bottom: 0.5rem;">
+                            <h3>Customer RFM Query</h3>
+                        </div>
+                        <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.4;">
+                            Identifies high-value customer accounts based on purchase frequency, monetary totals, and recency of last orders:
+                        </p>
+                        <div class="code-preview-block" id="query-preview-loyalty">
+                            <!-- Pre-filled SQL -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer table -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Loyalty & Lifetime Value Leaderboard (Top 20 Accounts)</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="analytics-table" id="loyalty-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer Rank</th>
+                                    <th>Customer Name</th>
+                                    <th>Segment</th>
+                                    <th>Geographic City</th>
+                                    <th>Order Frequency</th>
+                                    <th>Last Active Date</th>
+                                    <th>Monetary Lifetime Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="loyalty-tbody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: SQL Query Console Sandbox -->
+            <section id="console-view" class="view-pane">
+                <div class="sql-console-layout">
+                    <!-- Console panel -->
+                    <div class="panel editor-panel">
+                        <div class="editor-header">
+                            <span>SQL Query Editor Console (SQLite Sandbox - Read Only)</span>
+                            <button class="btn-run" id="btn-run-query">
+                                Run Query ▶
+                            </button>
+                        </div>
+                        <textarea id="sql-console-textarea" class="sql-textarea" placeholder="SELECT c.city, COUNT(f.sale_id) as sales_count, SUM(f.total_amount) as total_revenue&#10;FROM sales_fact f&#10;JOIN dim_customers c ON f.customer_id = c.customer_id&#10;GROUP BY c.city&#10;ORDER BY total_revenue DESC;&#10;"></textarea>
+                    </div>
+
+                    <!-- Output Console -->
+                    <div class="panel console-output-container">
+                        <div class="console-output-header">
+                            <span>Query Output Results</span>
+                            <button class="btn-download" id="btn-export-csv" style="display:none;">Export to CSV 📥</button>
+                        </div>
+                        <div class="console-status-box" id="console-status">
+                            Enter a SELECT query and click Run to fetch records. Dimension tables: dim_customers, dim_products, dim_salespeople, dim_dates. Fact table: sales_fact.
+                        </div>
+                        <div style="overflow-x: auto; max-height: 400px; width: 100%;">
+                            <table class="analytics-table" id="console-results-table" style="display:none; font-family: var(--font-mono); font-size:0.75rem;">
+                                <thead id="console-thead">
+                                    <!-- Dynamic -->
+                                </thead>
+                                <tbody id="console-tbody">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="error-output" id="console-error" style="display:none;">
+                            <!-- Errors -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 6: SQLite DB Inspector -->
+            <section id="db-browser-view" class="view-pane">
+                <!-- Schema diagram visualization -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Relational Database Schema (Star/Snowflake Schema Model)</h3>
+                    </div>
+                    <div class="schema-diagram-container">
+                        <!-- Customer Card -->
+                        <div class="schema-table-card">
+                            <div class="schema-table-header">
+                                <span>dim_customers</span>
+                                <span>dim</span>
+                            </div>
+                            <div class="schema-table-fields">
+                                <div class="schema-field"><span class="field-name pk">customer_id</span><span class="field-type">INT</span></div>
+                                <div class="schema-field"><span class="field-name">first_name</span><span class="field-type">TEXT</span></div>
+                                <div class="schema-field"><span class="field-name">last_name</span><span class="field-type">TEXT</span></div>
+                                <div class="schema-field"><span class="field-name">email</span><span class="field-type">TEXT</span></div>
+                                <div class="schema-field"><span class="field-name">city</span><span class="field-type">TEXT</span></div>
+                                <div class="schema-field"><span class="field-name">country</span><span class="field-type">TEXT</span></div>
+                                <div class="schema-field"><span class="field-name">segment</span><span class="field-type">TEXT</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Product Card -->
+                        <div class="schema-table-card">
+                            <div class="schema-table-header">
+                                <span>dim_products</span>
+                                <span>dim</span>
+                            </div>
+                            <div class="schema-table-fields">
+                                <div class="schema-field"><span class="field-name pk">product_id</span><span class="field-type">INT</span></div>
+                                <div class="schema-field"><span class="field-name">product_name</span><span class="field-type">TEXT</span></div>
+                                <div class="schema-field"><span class="field-name">category</span><span class="field-type">TEXT</span></div>
+                                <div class="schema-field"><span class="field-name">sub_category</span><span class="field-type">TEXT</span></div>
+                                <div class="schema-field"><span class="field-name">cost_price</span><span class="field-type">REAL</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Fact Sales Card -->
+                        <div class="schema-table-card" style="border-color: var(--accent-indigo);">
+                            <div class="schema-table-header" style="color: #6366f1; background: rgba(99, 102, 241, 0.05);">
+                                <span>sales_fact</span>
+                                <span>fact</span>
+                            </div>
+                            <div class="schema-table-fields">
+                                <div class="schema-field"><span class="field-name pk">sale_id</span><span class="field-type">INT</span></div>
+                                <div class="schema-field"><span class="field-name fk">customer_id</span><span class="field-type">INT</span></div>
+                                <div class="schema-field"><span class="field-name fk">product_id</span><span class="field-type">INT</span></div>
+                                <div class="schema-field"><span class="field-name fk">salesperson_id</span><span class="field-type">INT</span></div>
+                                <div class="schema-field"><span class="field-name fk">date_id</span><span class="field-type">INT</span></div>
+                                <div class="schema-field"><span class="field-name">quantity</span><span class="field-type">INT</span></div>
+                                <div class="schema-field"><span class="field-name">unit_price</span><span class="field-type">REAL</span></div>
+                                <div class="schema-field"><span class="field-name">discount</span><span class="field-type">REAL</span></div>
+                                <div class="schema-field"><span class="field-name">total_amount</span><span class="field-type">REAL</span></div>
+                                <div class="schema-field"><span class="field-name">profit</span><span class="field-type">REAL</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Salespeople Card -->
+                        <div class="schema-table-card">
+                            <div class="schema-table-header">
+                                <span>dim_salespeople</span>
+                                <span>dim</span>
+                            </div>
+                            <div class="schema-table-fields">
+                                <div class="schema-field"><span class="field-name pk">salesperson_id</span><span class="field-type">INT</span></div>
+                                <div class="schema-field"><span class="field-name">name</span><span class="field-type">TEXT</span></div>
+                                <div class="schema-field"><span class="field-name">region</span><span class="field-type">TEXT</span></div>
+                                <div class="schema-field"><span class="field-name">target</span><span class="field-type">REAL</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Dates Card -->
+                        <div class="schema-table-card">
+                            <div class="schema-table-header">
+                                <span>dim_dates</span>
+                                <span>dim</span>
+                            </div>
+                            <div class="schema-table-fields">
+                                <div class="schema-field"><span class="field-name pk">date_id</span><span class="field-type">INT</span></div>
+                                <div class="schema-field"><span class="field-name">date</span><span class="field-type">TEXT</span></div>
+                                <div class="schema-field"><span class="field-name">day</span><span class="field-type">INT</span></div>
+                                <div class="schema-field"><span class="field-name">month</span><span class="field-type">INT</span></div>
+                                <div class="schema-field"><span class="field-name">quarter</span><span class="field-type">INT</span></div>
+                                <div class="schema-field"><span class="field-name">year</span><span class="field-type">INT</span></div>
+                                <div class="schema-field"><span class="field-name">is_weekend</span><span class="field-type">INT</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Browser Inspector split layout -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>SQLite Schema Row Inspector</h3>
+                    </div>
+                    <div class="db-browser-container" style="display: grid; grid-template-columns: 200px 1fr; gap: 2rem;">
+                        <!-- List of DB Tables -->
+                        <div class="db-tables-list" id="db-tables-list" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <!-- Populated dynamically -->
+                        </div>
+                        
+                        <!-- Table View Grid -->
+                        <div class="db-data-view">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">
+                                <span id="db-table-info">Select a table from the list to view database records.</span>
+                                <span id="db-row-count"></span>
+                            </div>
+                            <div style="overflow-x: auto; max-height: 450px; width: 100%;">
+                                <table class="analytics-table" id="db-raw-table" style="font-family: var(--font-mono); font-size: 0.75rem;">
+                                    <thead id="db-raw-thead">
+                                        <!-- Column Headers -->
+                                    </thead>
+                                    <tbody id="db-raw-tbody">
+                                        <tr>
+                                            <td colspan="5" class="empty-state" style="text-align: center; padding: 4rem 0;">No table loaded.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Explain Plan Modal -->
+    <div id="explain-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center;">
+        <div class="panel" style="width: 600px; max-width: 90%; max-height: 80vh; overflow-y: auto; background: var(--bg-surface-opaque); border: 1px solid var(--border-glow);">
+            <div class="panel-header">
+                <h3>SQLite Explain Query Plan</h3>
+                <button onclick="closeExplainModal()" style="background:transparent; border:none; color:white; font-size:1.5rem; cursor:pointer;">&times;</button>
+            </div>
+            <div id="explain-modal-body">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

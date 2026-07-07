@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# SQLite Databases
+backend/*.db
+backend/*.db-journal
+
+# Environments
+.venv
+venv/
+env/
